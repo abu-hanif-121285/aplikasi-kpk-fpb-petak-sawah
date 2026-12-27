@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  --color-navy-900: #0f2d5c;
+  --color-navy-800: #14377a;
+  --color-navy-700: #1d4a9e;
+
+  --color-sky-brand-50: #eef7ff;
+  --color-sky-brand-100: #d9edff;
+  --color-sky-brand-200: #b3ddff;
+  --color-sky-brand-300: #7cc4ff;
+  --color-sky-brand-400: #3fa9f5;
+  --color-sky-brand-500: #1e8fee;
+  --color-sky-brand-600: #1e6fe8;
+  --color-sky-brand-700: #1a57c4;
+
+  --color-sun-300: #ffd866;
+  --color-sun-400: #ffc727;
+  --color-sun-500: #f5b800;
+  --color-sun-600: #d99e00;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-navy-900);
+  background: linear-gradient(180deg, #a5d8ff 0%, #d8efff 40%, #eaf7ff 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ---------- playful title with outline ---------- */
+.title-outline {
+  color: #1d4a9e;
+  text-shadow:
+    0 4px 0 #ffffff,
+    3px 0 0 #ffffff,
+    -3px 0 0 #ffffff,
+    0 -3px 0 #ffffff,
+    2px 2px 0 #ffffff,
+    -2px 2px 0 #ffffff,
+    2px -2px 0 #ffffff,
+    -2px -2px 0 #ffffff,
+    0 10px 24px rgba(29, 74, 158, 0.25);
+}
+
+/* ---------- clouds ---------- */
+@keyframes drift {
+  0% { transform: translateX(-15%); }
+  50% { transform: translateX(15%); }
+  100% { transform: translateX(-15%); }
+}
+.cloud {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 999px;
+  opacity: 0.85;
+  animation: drift 14s ease-in-out infinite;
+  pointer-events: none;
+}
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #ffffff;
+  border-radius: 999px;
+}
+.cloud::before { width: 55%; height: 160%; top: -90%; left: 14%; }
+.cloud::after { width: 38%; height: 110%; top: -50%; right: 12%; }
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.floaty { animation: floaty 4s ease-in-out infinite; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+.wiggle { animation: wiggle 2.4s ease-in-out infinite; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 199, 39, 0.7); }
+  70% { box-shadow: 0 0 0 14px rgba(255, 199, 39, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 199, 39, 0); }
+}
+.pulse-ring { animation: pulse-ring 1.6s ease-out infinite; }
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar { width: 12px; height: 10px; }
+::-webkit-scrollbar-track { background: #d8efff; }
+::-webkit-scrollbar-thumb { background: #3fa9f5; border-radius: 999px; border: 3px solid #d8efff; }
+::-webkit-scrollbar-thumb:hover { background: #1e6fe8; }
+
+/* ---------- number chip highlight ---------- */
+@keyframes chip-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.chip-pop { animation: chip-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* hide number input arrows */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
