@@ -10,6 +10,7 @@ const __dirname = path.dirname(__filename);
 export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
+  base: "/aplikasi-kpk-fpb-petak-sawah/",
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
